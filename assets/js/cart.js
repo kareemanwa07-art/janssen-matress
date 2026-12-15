@@ -13,8 +13,8 @@
   function currentTotal(){return get().reduce((t,i)=>t+(Number(i.price)||0)*(Number(i.qty)||0),0);}
   function selectedPayment(){return document.querySelector('input[name="payment"]:checked')?.value||'Cash on Delivery';}
   function transferNumber(){return selectedPayment()==='Vodafone Cash'?'01000081600':'01014158303';}
-  function syncTransferNumber(){const el=document.getElementById('transferNumber');if(el)el.textContent=transferNumber();}
-
+  function syncTransferNumber(){const el=document.getElementById('transferNumber');if(el)el.textContent=transferNumber();syncTransferName();}
+function syncTransferName(){const box=document.getElementById('transferInfo');if(!box)return;box.querySelectorAll('div').forEach(d=>{if(d.textContent.trim().startsWith('اسم الحساب')){const b=d.querySelector('b');if(b)b.textContent=selectedPayment()==='Vodafone Cash'?'أنور كمال':'كريم أنور';}});}
   function normalizePhone(value){
     let v=String(value||'').trim().replace(/[\s\-()]/g,'');
     const arabic={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
