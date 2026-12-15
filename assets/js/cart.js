@@ -12,7 +12,7 @@
   const updateCount=()=>document.querySelectorAll('.cart-count').forEach(x=>x.textContent=get().reduce((n,i)=>n+Number(i.qty||0),0));
   function currentTotal(){return get().reduce((t,i)=>t+(Number(i.price)||0)*(Number(i.qty)||0),0);}
   function selectedPayment(){return document.querySelector('input[name="payment"]:checked')?.value||'Cash on Delivery';}
-  function transferNumber(){return selectedPayment()==='Vodafone Cash'?'01014158303':'01014158303';}
+  function transferNumber(){return selectedPayment()==='Vodafone Cash'?'01000081600':'01014158303';}
   function syncTransferNumber(){const el=document.getElementById('transferNumber');if(el)el.textContent=transferNumber();}
 
   function normalizePhone(value){
