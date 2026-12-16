@@ -768,3 +768,33 @@ window.STORE_PRODUCTS = [...(window.JANSSEN_PRODUCTS||[]).map(p=>({...p,brand:p.
     return q;
   });
 })();
+// ===== سعر قديم مشطوب في الكتالوج =====
+(function(){
+  const money=n=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2}).format(Number(n)||0)+' جنيه';
+  function oldMin(p){
+    const o=p.original;if(!o)return 0;
+    if(p.sizeMode==='width'&&o.pricesByWidth)return Math.min(...Object.values(o.pricesByWidth).map(Number));
+    return Number(o.price)||0;
+  }
+  function decorate(){
+    const grid=document.getElementById('catalogGrid');if(!grid)return;
+    grid.querySelectorAll('.catalog-card').forEach(card=>{
+      if(card.dataset.disc)return;
+      const btn=card.querySelector('[data-compare-id]');if(!btn)return;
+      const p=(window.STORE_PRODUCTS||[]).find(x=>x.id===btn.dataset.compareId);
+      if(!p||!p.discountPercent)return;
+      const old=oldMin(p);const strong=card.querySelector('.catalog-price strong');
+      if(!old||!strong)return;
+      card.dataset.disc='1';
+      const s=document.createElement('s');s.textContent=money(old);s.style.cssText='opacity:.6;margin-inline-end:6px';
+      strong.parentNode.insertBefore(s,strong);
+      const em=document.createElement('em');em.textContent=' خصم '+p.discountPercent+'%';em.style.cssText='color:#16a34a;font-style:normal;font-weight:700;font-size:.85em';
+      strong.after(em);
+    });
+  }
+  window.addEventListener('DOMContentLoaded',()=>{
+    decorate();
+    const g=document.getElementById('catalogGrid');
+    if(g)new MutationObserver(decorate).observe(g,{childList:true});
+  });
+})();
