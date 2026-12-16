@@ -751,3 +751,20 @@ window.ENGLANDER_PRODUCTS = [
   }
 ];
 window.STORE_PRODUCTS = [...(window.JANSSEN_PRODUCTS||[]).map(p=>({...p,brand:p.brand||'يانسن',brandKey:p.brandKey||'janssen'})), ...window.ENGLANDER_PRODUCTS];
+// ===== خصم 10% على كل المنتجات (يانسن + إنجلندر) =====
+(function(){
+  const PERCENT=10;
+  const cut=n=>Math.round(Number(n)*(100-PERCENT)/100);
+  window.STORE_PRODUCTS=window.STORE_PRODUCTS.map(p=>{
+    if(p.discountPercent) return p;
+    const q={...p,discountPercent:PERCENT,original:{}};
+    Object.keys(p).forEach(k=>{
+      if(k==='price'&&typeof p[k]==='number'){q.original[k]=p[k];q[k]=cut(p[k]);}
+      else if(/^prices/.test(k)&&p[k]&&typeof p[k]==='object'){
+        q.original[k]=p[k];q[k]={};
+        Object.keys(p[k]).forEach(s=>q[k][s]=cut(p[k][s]));
+      }
+    });
+    return q;
+  });
+})();
